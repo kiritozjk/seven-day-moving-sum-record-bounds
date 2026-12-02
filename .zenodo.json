@@ -1,0 +1,22 @@
+{
+  "title": "Sharp seven-day terminal record probabilities for three-day moving sums, including zero rainfall",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>For seven iid daily values, we establish the exact open range (27/112,15/56) of the strict terminal three-day moving-sum record probability over atomless laws. A zero-inflated rainfall model admits sharp dry-probability-dependent endpoints and an exact conditional permutation table. The finite chamber certificate uses integer arithmetic, and analytic arguments give sharpness, nonattainment and every interior value. A separate analytic upper bound holds for arbitrary width at its first distribution-dependent length. No all-length conjecture resolution, empirical climate validation, external peer review or certified priority is claimed.</p><p>Astra and ChatGPT assisted with proof development, verification and writing; AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0; original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "moving-sum records",
+    "precipitation",
+    "sharp probability bounds",
+    "polyhedral chambers"
+  ]
+}

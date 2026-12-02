@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this research note and accompanying verification code."
+title: "Sharp seven-day terminal record probabilities for three-day moving sums, including zero rainfall"
+type: software
+version: "0.1"
+date-released: 2026-12-02
+authors:
+  - family-names: Zhang
+    given-names: Jingkun
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+    affiliation: Independent Researcher
+repository-code: "https://github.com/kiritozjk/seven-day-moving-sum-record-bounds"
+abstract: "For seven iid daily values, we establish the exact open range (27/112,15/56) of the strict terminal three-day moving-sum record probability over atomless laws. A zero-inflated rainfall model admits sharp dry-probability-dependent endpoints and an exact conditional permutation table. The finite chamber certificate uses integer arithmetic, and analytic arguments give sharpness, nonattainment and every interior value. A separate analytic upper bound holds for arbitrary width at its first distribution-dependent length. No all-length conjecture resolution, empirical climate validation, external peer review or certified priority is claimed."
