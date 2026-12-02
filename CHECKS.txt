@@ -1,0 +1,14 @@
+﻿R19 v0.1, 2026-12-02. Integer certificate and numerical smaller-arrangement LP corroboration. LP only k<=5; seven-day exact integer certificate covers every row.
+
+n=7 wet=1 planes=0 orders=7 low=1 high=1 lower_tree=(0, 1) upper_tree=(0, 1)
+n=7 wet=2 planes=0 orders=42 low=8 high=8 lower_tree=(0, 1) upper_tree=(0, 1)
+n=7 wet=3 planes=1 orders=210 low=47 high=47 lower_tree=(1, 2) upper_tree=(1, 2)
+n=7 wet=4 planes=6 orders=840 low=201 high=207 lower_tree=(9, 10) upper_tree=(7, 8)
+n=7 wet=5 planes=25 orders=2520 low=624 high=657 lower_tree=(281, 282) upper_tree=(133, 134)
+n=7 wet=6 planes=70 orders=5040 low=1215 high=1350 lower_tree=(40595, 40596) upper_tree=(2570, 2571)
+Seven wet days: 27/112 to 15/56. Half dry: 23803/107520 to 3053/13440.
+LP 1 1 1 1 0
+LP 2 8 8 1 0
+LP 3 47 47 2 2
+LP 4 201 207 14 48
+LP 5 624 657 502 4352

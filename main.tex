@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Sharp seven-day terminal record probabilities for three-day moving sums, including zero rainfall}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 2, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For seven iid daily values, we determine the sharp range of the probability that the final three-day moving sum strictly exceeds all four previous sums. Over atomless positive laws the range is the open interval \((27/112,15/56)\). For zero-inflated laws with atomless positive wet-day values we give sharp endpoints as polynomials in the dry-day probability. We prove the finite conditional permutation bounds using an exact integer polyhedral chamber certificate and establish sharpness and nonattainment analytically. This resolves a particular first distribution-dependent length of the moving-sum bound predicted by Godr\`eche and Luck, not the general all-length conjecture. We also give a separate analytic upper bound for arbitrary window width at its first distribution-dependent length.
+\end{abstract}
+\section{Model and results}
+Let \(X_1,\ldots,X_7\) be iid and \(S_i=X_i+X_{i+1}+X_{i+2}\), \(1\leq i\leq5\). Write
+\[
+ Q=\Pr(S_5>\max_{1\leq i\leq4}S_i).
+\]
+A tie is never counted as a record. In the rainfall model, \(\Pr(X_i=0)=r\) and conditional on \(X_i>0\) the value has an arbitrary atomless strictly positive law. The wet-day count \(K\) is binomial with parameters \(7,1-r\).
+
+\begin{theorem}\label{main}
+For atomless iid daily amounts, whether real-valued or restricted to positive values, the exact range of \(Q\) is\[\left(\frac{27}{112},\frac{15}{56}\right).\] In the rainfall model with \(0\leq r<1\), the exact range is \((L(r),U(r))\), where
+\begin{align*}
+ L(r)&=\sum_{k=0}^7\binom7k(1-r)^k r^{7-k}a_k/D_k,\\
+ U(r)&=\sum_{k=0}^7\binom7k(1-r)^k r^{7-k}b_k/D_k.
+\end{align*}
+The constants are given in Table~\ref{tab}. If \(r=1\), \(Q=0\).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Sharp conditional permutation bounds, with \(k\) wet days.}\label{tab}
+\begin{tabular}{rrrr}
+\toprule
+\(k\)&\(D_k\)&\(a_k\)&\(b_k\)\\\midrule
+0&1&0&0\\
+1&7&1&1\\
+2&42&8&8\\
+3&210&47&47\\
+4&840&201&207\\
+5&2520&624&657\\
+6&5040&1215&1350\\
+7&5040&1215&1350\\\bottomrule
+\end{tabular}
+\end{table}
+For example at \(r=1/2\), the endpoints are \(23803/107520\) and \(3053/13440\). With exactly three wet days the conditional probability is always \(47/210\).
+Godr\`eche and Luck \cite{gl} identify \(n=2p+1\) as the first distribution-dependent observation length for window width \(p\). Their broad-distribution prediction \(R_p/n\), with \(R_p=2p\,4^{-p}\binom{2p}{p}\), gives \(15/56\) for \(p=3,n=7\). The unrestricted statement for \(n\geq p\) in their Section 7.4 requires qualification at very short lengths; for instance \(p=3,n=4\) gives \(1/2>15/32\). A public two-term proof report \cite{tt} addresses the corrected range \(n\geq2p-1\) for \(p=2\). Here we establish the first distribution-dependent three-term case, including its lower endpoint and dry-day corrections.
+\section{Reduction to finite permutation geometry}
+Conditional on the ordered positive values \(y_1<\cdots<y_k\) and on \(K=k\), all \(D_k=7!/(7-k)!\) placements are equiprobable (identical zeros are not distinguished). For \(k=7\) a common translation changes no comparison; subtract the smallest value to obtain six positive ranks and a zero, exactly the comparison problem for \(k=6\). For \(1\leq k\leq6\), write \(y_0=0\) and gaps \(g_i=y_i-y_{i-1}>0\).
+
+Represent a placement by a list of ranks \(o=(o_1,\ldots,o_7)\) including \(7-k\) zeros. For each earlier window starting at \(s=1,\ldots,4\), the terminal-minus-earlier sum equals \(h(o,s)\cdot g\), where
+\[
+ h_i(o,s)=\sum_{j=5}^7\mathbf1_{\{o_j\geq i\}}
+          -\sum_{j=s}^{s+2}\mathbf1_{\{o_j\geq i\}},\qquad 1\leq i\leq k.
+\]
+A placement wins precisely if its four comparisons are strictly positive. A comparison with all coefficients nonpositive excludes the placement, even if the coefficients are all zero. A nonzero all-nonnegative comparison is automatically positive. The remaining normals have both signs; identify oppositely oriented copies of each normal and record which signs each surviving placement requires. On every open full-dimensional chamber cut out by these hyperplanes and \(g_i>0\), every placement has a constant win status.
+
+Nonconstant comparison ties have probability zero for an atomless wet law: on each of finitely many assignments of raw iid wet values to ranks, any nontrivial linear equality fixes one independent value given the others. The change from values to gaps is invertible for \(k\leq6\), and translation for \(k=7\) preserves nontrivial differences. Identically zero comparisons caused by repeated zeros remain excluded. Thus full-dimensional chamber bounds suffice almost surely.
+\section{Exact certificate for all chambers}
+The complete standard-library Python verifier accompanies this note. It uses exact integer rays, signs and incidence masks, not numerical feasibility tolerances. We describe its invariant so that the computational claim can be independently inspected.
+
+The initial cone is the closed positive orthant, with coordinate-axis rays and active-coordinate masks. At each stage the current cone is full-dimensional and pointed. The surviving-placement mask contains exactly the placements not contradicted by any sign already fixed. For the next comparison plane, evaluate the normal on all extreme rays. If the evaluations are all nonnegative (or all nonpositive), the corresponding strict sign holds throughout the cone's interior and the opposite requirements are removed. A nonzero normal cannot vanish on a full-dimensional cone. If both signs occur, split into the two half-cones; retain each side's original rays and the shared zero rays.
+
+For a crossed two-dimensional face spanned by extreme rays \(u,v\), with \(h(u)<0<h(v)\), the new extreme ray on the plane is
+\[
+ h(v)u-h(u)v.
+\]
+Reduce the integer coordinates by their greatest common divisor. In a pointed full-dimensional polyhedral cone, two distinct extreme rays span a two-dimensional face exactly when the common active bounding inequalities contain no third extreme ray in their intersection with the cone. Indeed their common active inequalities define the smallest face containing both rays; a face of a pointed cone is generated by its extreme rays. Every facet is among the original or processed inequalities. The active masks identify this intersection exactly. At least \(k-2\) independent active normals are necessary for a two-dimensional face, so fewer than \(k-2\) common mask bits preclude adjacency. Every new extreme ray of a genuine half-space cut lies on such a crossed two-face (or is a retained original extreme ray), by the face-dimension criterion for extreme rays in the cut cone. Its active processed constraints are the common constraints of the pair and the new plane. This proves by induction that both child ray sets are exact, and their open interiors cover the two possible strict signs. No lower-dimensional boundary is needed for the atomless probability.
+
+For an upper certificate, stop a branch once the surviving-placement count is at most the proposed upper bound. For a lower certificate, count only surviving placements with no remaining comparison that could contradict them, and stop once this count reaches the proposed lower bound. Both stopping rules are valid on every descendant. The verifier fails if any fully processed chamber violates its bound. Table~\ref{cert} records the successful split counts; every binary tree has one more terminal branch than genuine splits. The exact extrema are additionally witnessed by the two explicit value arrays described below.
+
+\begin{table}[ht]
+\centering
+\caption{Integer certification of the seven-day bounds.}\label{cert}
+\begin{tabular}{rrrr}
+\toprule
+\(k\)&Mixed planes&Lower splits&Upper splits\\\midrule
+1&0&0&0\\
+2&0&0&0\\
+3&1&1&1\\
+4&6&9&7\\
+5&25&281&133\\
+6&70&40595&2570\\\bottomrule
+\end{tabular}
+\end{table}
+For \(k=0\) there can be no strict record. A separate numerical linear-program feasibility enumeration of all strict-sign chambers confirms the extrema for \(k=1,\ldots,5\) (including 502 full-dimensional chambers at \(k=5\)). It uses the same comparison masks but not the integer ray-splitting implementation. This is corroboration only; for \(k=6\) and hence \(k=7\) the proof certificate is the exact integer traversal with the preceding invariant. No independent LP enumeration of that larger arrangement is asserted.
+\section{Sharpness, nonattainment and the full interval}
+For fixed \(k\), the upper witness uses \(y_i=4^i\), and the lower witness uses \(y_i=4^{k+2}-4^{k-i}\). Direct permutation counts give the upper and lower columns of Table~\ref{tab}. The same order rules are realized in the limit of two atomless wet-law families, simultaneously for all rows. Let \(V\) be uniform on \((0,1)\). For the upper family take \(X_\beta=\exp(\beta(V-1))\) with \(\beta\to\infty\). After cancellation of shared wet values, the largest differing wet value eventually dominates each comparison. For the lower family take \(X_\beta=1-\exp(-\beta V)\). The difference in wet counts determines the sign first; if the wet counts agree, the smallest differing value determines the sign through its larger downward correction. The finite arrays above have exactly these sign rules: powers of four dominate the sum of at most three smaller differing entries, and the large common constant prioritizes wet counts in the lower array. Identical sets of wet ranks still tie. Conditional on distinct \(V\)'s, all finitely many comparisons eventually stabilize to these rules. Bounded convergence proves simultaneous approximation of the two binomial-weighted endpoints.
+
+Neither endpoint is attained for a fixed atomless wet law. Choose two separated support points with narrow positive-probability neighborhoods \(A,B\), all values in \(B\) larger than those in \(A\). Choose widths so that, among triplets from the two neighborhoods, a larger number of \(B\) entries always gives a larger sum. Conditional on seven wet days, the events of six values in \(A\) and one in \(B\), and of one in \(A\) and six in \(B\), both have positive probability and are permutation invariant.
+In the first event the single high value must be in position 5, 6 or 7 for a terminal win. Given these positions the probabilities are \(3/8,1/2,1\), respectively. They follow from survival of one or two partial sums of independent symmetric atomless differences among the low values (the zero-step probability is one). Averaging over positions gives \(15/56>27/112\). In the second event the single low value may be in positions 1, 2, 3 or 4, with respective probabilities \(5/16,3/8,1/2,1/2\); other positions fail. The first three values use three, two and one partial sums of independent symmetric differences among the high entries. For position 4, the only remaining comparison is between disjoint all-high triplets. The survival probabilities are the classical \(4^{-j}\binom{2j}{j}\) (see \cite{gl}). Averaging gives \(27/112<15/56\). The chamber bounds hold on the complements as well. The positive-probability all-wet event for any \(r<1\) makes both inequalities strict.
+
+Finally, mixing any two atomless wet laws with fixed \(r\) gives a record probability polynomial in the mixture weight, since there are seven independent draws. Choosing laws near the two endpoints and applying continuity proves that every interior value is attained. For an arbitrary real atomless iid law the all-wet rank-gap argument and the two-neighborhood strictness proof still apply, and positive laws already approach the endpoints. This proves Theorem~\ref{main}.
+\section{An analytic first-dependent-length bound for general width}
+For iid atomless real values, let \(Q_{2p+1}^{(p)}\) be the strict terminal moving-sum record probability with width \(p\geq2\). Set \(c_j=4^{-j}\binom{2j}{j}\). Then
+\[
+ Q_{2p+1}^{(p)}\leq c_{p+1}
+ =\frac{R_p}{2p+1}\left(1+\frac1{4p(p+1)}\right).
+\]
+To prove this, the \(p+1\) backward successive differences are \(A-B\), \(p-1\) independent symmetric atomless differences, and \(B-C\), where \(A=X_{2p+1},B=X_{p+1},C=X_1\). The middle differences use disjoint pairs independent of \(A,B,C\). Let their partial sums be \(V_i\), \(V_0=0\), and \(r_0=-\min_i V_i,\ s_0=V_{p-1}+r_0\). Reversing and negating the differences exchanges \(r_0,s_0\) in law. The terminal record event is equivalent to \(A-r_0>B\) and \(A-r_0>C-s_0\). Equality of the two shifted endpoints has probability zero by independence and atomlessness. Exchangeability of \((A,r_0)\) and \((C,s_0)\) and the survival probability of the first \(p\) differences give
+\[
+ Q_{2p+1}^{(p)}=c_p-\tfrac12\Pr(A-r_0>B,\ C-s_0>B).
+\]
+The middle path has a unique minimum almost surely. Split there and reverse-negate its left part. For a walk \(W\) of the middle-difference law and an independent daily value \(X\), put
+\[
+ a_j(b)=\Pr(W_1>0,\ldots,W_j>0,\ X>b+W_j),\quad W_0=0.
+\]
+At a minimum at index \(j\) the two segments have independent increments and both have positive partial sums from the minimum. The endpoint conditions become the independent left and right conditions given \(B\), so the probability in the preceding display equals
+\(\sum_{j=0}^{p-1}\E[a_j(B)a_{p-1-j}(B)]\).
+Both functions decrease in \(B\), hence their covariance is nonnegative. Also \(\E a_j(B)=c_j-c_{j+1}=:h_j\), since \(B-X\) has the middle-difference law and appending it produces a first failure of positive survival. The generating function \(H(z)=\sum h_jz^j=1/(1+\sqrt{1-z})\) obeys \(zH(z)^2=2H(z)-1\). Thus the probability is at least \(\sum_{j=0}^{p-1}h_jh_{p-1-j}=2h_p\), proving the bound. It is weaker than the conjectured sharp upper bound, and uses no finite chamber computation.
+\section{Scope and reproducibility}
+The seven-day certificate and endpoints are specific finite-sample results; no general three-term all-length conjecture or eight-day certificate is claimed in this note. Bounded English searches for the exact source, moving-sum bounds, finite exchangeable permutation probabilities and the endpoint fractions located the original prediction and a two-term report, but not an identical full seven-day result. This does not certify priority. All rain days are iid, with a single atom allowed only at zero; rounded wet amounts and dependent weather systems need separate treatment. No empirical forecast-skill claim or external peer review is made. Astra supplied the initial proof and exact chamber verifier; ChatGPT independently reviewed the argument, reproduced the integer certificate, and performed the smaller-arrangement LP corroboration. AI systems are not scholarly authors.
+\begin{thebibliography}{9}
+\bibitem{gl} C. Godr\`eche and J.-M. Luck. Records for the moving average of a time series. \emph{J. Stat. Mech.} (2020), 023201. \url{https://doi.org/10.1088/1742-5468/ab5d08}. Sections 7.1--7.4.
+\bibitem{tt} TruReturing. Godr\`eche--Luck moving-average record bound, public two-term proof report, accessed December 2, 2026. \url{https://www.trureturing.org/research/godreche-luck-2020-moving-average-record-bound/}.
+\end{thebibliography}
+\end{document}
